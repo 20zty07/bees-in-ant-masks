@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蚁面蜂 · Bees in Ant Masks</title>
+<link rel="icon" href="Thrower.gif">
+<link rel="stylesheet" href="game.css">
+<script src="engine.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="dig" viewBox="0 0 32 32">
+  <g stroke="#58362a" stroke-width="2" stroke-linejoin="round" transform="rotate(40 16 16)">
+   <path fill="#ce8946" d="M14 6h4v17h-4z"/><path fill="#f87735" d="M10 2h12v3Q16 16 10 5z"/><path fill="#fff4be" d="M13 5h6l-3 3z" stroke="none"/>
+   <path fill="#a1bac5" d="M8 17h16v6q0 4-8 8-8-4-8-8z"/><path d="M10 19h11M11 22l1 3" stroke="white" stroke-linecap="round"/>
+  </g>
+ </symbol>
+ <symbol id="flag" viewBox="0 0 32 32">
+  <path stroke="#59341a" stroke-width="3" stroke-linecap="round" d="M7 3v25m-4 1h12"/>
+  <path fill="#f3563b" stroke="#73311c" stroke-width="2" stroke-linejoin="round" d="M8 4q6-4 11 0t10 0l-4 7 3 6q-5 3-11-1t-9 0z"/>
+ </symbol>
+ <symbol id="search" viewBox="0 0 32 32">
+  <path d="M20 20l8 8" stroke="#5c3821" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="13" cy="13" r="10" fill="#a5e2ef" stroke="#58351c" stroke-width="3"/><path d="M7 13q0-6 6-6" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="again" viewBox="0 0 32 32"><path d="M6 14a10.5 10.5 0 1 1 1 8M5 6v9h9" stroke="currentColor" stroke-width="3.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+ <symbol id="book" viewBox="0 0 32 32">
+  <g stroke="#61391c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+   <path fill="#a96531" d="M2 7h28v20H2z"/>
+   <path fill="#fffae0" d="M16 8Q10 4 4 5v18q6-1 12 3 6-4 12-3V5q-6-1-12 3v18"/>
+   <path d="M8 11l4 1m-4 4 4 1m8-5 4-1m-4 6 4-1" stroke="#a56026"/>
+  </g>
+ </symbol>
+ <symbol id="lock" viewBox="0 0 32 32"><path d="M9 14V9a7 7 0 0 1 14 0v5" stroke="currentColor" stroke-width="4" fill="none"/><rect x="4" y="13" width="24" height="17" rx="4" fill="currentColor"/><path d="M16 19v5" stroke="#558047" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>
+<main>
+<header>
+ <h1><span class="badge"><img src="Thrower.gif" alt=""><svg><use href="#search"/></svg></span><span>蚁面蜂<small>Bees in Ant Masks</small></span></h1>
+ <nav aria-label="难度"><button id="easy" aria-pressed="true">简单</button><button id="hard" aria-pressed="false">困难</button></nav>
+ <div class="actions"><button id="audio" class="round" aria-label="音效" title="音效"><svg viewBox="0 0 32 32"><path d="M5 12h5l8-7v22l-8-7H5Z" fill="currentColor"/><path id="waves" d="M22 11q5 5 0 10m4-14q8 9 0 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+ <button id="help" class="round" aria-label="图鉴与规则" title="图鉴与规则" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#book"/></svg></button>
+ <button id="reset"><svg><use href="#again"/></svg>重新开始</button></div>
+</header>
+<section class="frame" aria-label="对局">
+ <div class="bar">
+  <strong id="stage"><svg><use href="#search"/></svg><span>探查阶段</span></strong>
+  <div class="stats">
+   <span><img src="Bee.gif" alt=""><span id="countLabel">已找出</span> <b id="count">0 / 6</b></span>
+   <span><img src="Thrower.gif" alt="">误铲 <b id="errors">0</b></span>
+  </div>
+  <div id="tools"><button id="shovel" aria-pressed="true"><svg><use href="#dig"/></svg>铲除</button><button id="mark" aria-pressed="false"><svg><use href="#flag"/></svg>标记</button></div>
+  <div id="play" hidden><button id="speed">1× 速度</button><button id="pause">暂停</button></div>
+ </div>
+ <div class="field">
+  <div class="zones"><span>蚁巢</span><span><svg><use href="#lock"/></svg>安全区</span><span><svg><use href="#search"/></svg>潜伏区</span></div>
+  <div class="lawn">
+   <div class="homes" aria-hidden="true"><img src="home.svg"><img src="home.svg"><img src="home.svg"><img src="home.svg"></div>
+   <div id="board" aria-label="草坪"></div>
+  </div>
+ </div>
+ <div class="hint" role="status" id="hint">正在布置草坪…</div>
+</section>
+<section id="guide" aria-label="兵种图鉴"></section>
+</main>
+<dialog id="intro" aria-labelledby="intro-title">
+ <div class="letterhead">
+  <img src="Thrower.gif" alt="">
+  <h2 id="intro-title">蚁巢的求助信</h2>
+  <img src="Bee.gif" alt="">
+ </div>
+ <p>随着蚂蚁不断击退蜜蜂的进攻，聪明的蜜蜂想到一个好主意：把自己伪装成蚂蚁混入蚁群发动攻击，这一招打了蚂蚁一个措手不及。为了花费尽量少的代价找出所有的蜜蜂间谍，他们聘请了你作为他们的军事顾问，请帮助蚂蚁反败为胜吧！</p>
+ <blockquote>“需要尽量少地误伤友军，又需要获得更充分的信息……真是令人头大。不过在此之前还是看看图鉴和规则预习/复习一下吧……”</blockquote>
+ <div class="buttons">
+  <button class="primary" id="begin">直接开始</button>
+  <button id="read" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#book"/></svg>图鉴与规则</button>
+ </div>
+</dialog>
+<dialog id="handbook" aria-labelledby="book-title">
+ <h2 id="book-title"><svg aria-hidden="true"><use href="#book"/></svg>图鉴与规则</h2>
+ <div id="roster" role="group" aria-label="选择角色"></div>
+ <article id="entry" aria-live="polite"></article>
+ <section class="rules" aria-label="游戏规则">
+  <h3>一、扫雷找间谍</h3>
+  <p>点击铲除，选「标记」或右键插旗。误铲会失去蚂蚁，数字是周围八格的蜜蜂总数。找齐间谍点 OK。</p>
+  <h3>二、蚁群反攻</h3>
+  <p>遵循《植物大战僵尸》的分路防守规则。每回合蚂蚁先攻击，蜜蜂再向左走一格，遇到同格的蚂蚁就停下攻击。消灭全部蜜蜂获胜，任一蜜蜂进屋就失败。</p>
+ </section>
+ <div class="buttons">
+  <button class="primary" id="book-done">返回游戏</button>
+  <button id="back-to-intro">返回求助信</button>
+ </div>
+</dialog>
+<dialog id="dialog" aria-labelledby="title">
+ <div class="crest"><img id="crest" src="Thrower.gif" alt=""></div>
+ <h2 id="title"></h2>
+ <div id="message"></div>
+ <div class="buttons" id="buttons"></div>
+</dialog>
+</body>
+</html>
