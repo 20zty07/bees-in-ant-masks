@@ -120,7 +120,7 @@ function tool(flag) {
   marking=flag;
   $("shovel").setAttribute("aria-pressed",!flag);
   $("mark").setAttribute("aria-pressed",flag);
-  hint(flag?"点击格子插旗或取消标记。标记不会揭露身份。":"点击铲除，选择「标记」或右键插旗。数字表示周围八格的蜜蜂总数，铲掉的真蚂蚁不会回来。");
+  hint(flag?"点击格子插旗或取消标记。标记不会揭露身份。":"点击铲除，选择「标记」或右键插旗。数字表示周围八格的蜜蜂总数。");
 }
 function resetBoard() {
   playback=null;
